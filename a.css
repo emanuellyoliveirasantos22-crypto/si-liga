@@ -1,0 +1,318 @@
+/* Configurações Gerais e Fundo Oceânico */
+body {
+    font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    color: #083344;
+   
+    /* IMAGEM DE FUNDO TEMÁTICA (Ex: flores do céu da Fenda do Biquíni) */
+    background-image: url('fundo-fenda.png');
+    background-color: #38bdf8; /* Azul oceano vibrante */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    position: relative;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Modo Escuro: Fenda das Rochas (Rock Bottom) */
+body.modo-escuro {
+    background-image: none !important;
+    background-color: #090d16 !important;
+    color: #e0f2fe;
+}
+
+body.modo-escuro .cabecalho-blog,
+body.modo-escuro .post-blog,
+body.modo-escuro .widget-blog {
+    background-color: #111827;
+    border-color: #06b6d4;
+    color: #e0f2fe;
+    box-shadow: 0 0 18px rgba(6, 182, 212, 0.35);
+}
+
+body.modo-escuro .header-post h2,
+body.modo-escuro .widget-blog h3 {
+    color: #fde047;
+}
+
+body.modo-escuro .item-galeria,
+body.modo-escuro .container-imagem-post {
+    background-color: #1f2937;
+    border-color: #374151;
+}
+
+/* Animações Subaquáticas (Bolhas e Água-Viva) */
+.bolha-flutuante {
+    position: fixed;
+    font-size: 24px;
+    pointer-events: none;
+    z-index: 999;
+    animation: subirBolha 6s ease-in-out infinite;
+}
+
+.bolha-1 {
+    bottom: 20px;
+    left: 25px;
+}
+
+.bolha-2 {
+    bottom: 80px;
+    right: 30px;
+    animation-delay: 2.5s;
+}
+
+.agua-viva-flutuante {
+    position: fixed;
+    top: 70px;
+    left: 35px;
+    font-size: 28px;
+    z-index: 999;
+    pointer-events: none;
+    animation: nadarAguaViva 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes subirBolha {
+    0% { transform: translateY(0) scale(0.9); opacity: 0.7; }
+    50% { transform: translateY(-40px) scale(1.1); opacity: 1; }
+    100% { transform: translateY(-80px) scale(0.9); opacity: 0.4; }
+}
+
+@keyframes nadarAguaViva {
+    0% { transform: translateY(0) rotate(-8deg); }
+    100% { transform: translateY(25px) rotate(8deg); }
+}
+
+/* Barra de Acessibilidade */
+.menu-acessibilidade {
+    background-color: #0284c7;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 4px solid #facc15;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.gif-acessibilidade {
+    height: 42px;
+    width: auto;
+    object-fit: contain;
+}
+
+.menu-acessibilidade button {
+    padding: 8px 14px;
+    cursor: pointer;
+    border: 2px solid #854d0e;
+    border-radius: 8px;
+    background-color: #fde047;
+    color: #422006;
+    font-weight: bold;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.menu-acessibilidade button:hover {
+    background-color: #fef08a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Estrutura de Layout do Blog */
+.container-principal {
+    max-width: 1100px;
+    width: 90%;
+    margin: 30px auto;
+}
+
+/* Cabeçalho do Blog */
+.cabecalho-blog {
+    background-color: rgba(254, 249, 195, 0.94);
+    padding: 30px;
+    border-radius: 16px;
+    border: 4px solid #eab308;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+}
+
+.topo-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px dashed #0284c7;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.espaco-logo .logo-blog {
+    max-height: 65px;
+    width: auto;
+}
+
+.meta-blog {
+    font-size: 0.85rem;
+    color: #0369a1;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.titulo-blog {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #0284c7;
+    text-shadow: 2px 2px 0px #fde047;
+    margin: 10px 0;
+}
+
+.titulo-blog span { display: block; }
+.titulo-blog .parte-dois { font-size: 1.4rem; color: #ea580c; text-shadow: none; }
+
+.subtitulo {
+    text-align: center;
+    font-style: italic;
+    color: #713f12;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* Grid do Blog (Colunas) */
+.layout-blog {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 25px;
+}
+
+@media (max-width: 800px) {
+    .layout-blog { grid-template-columns: 1fr; }
+}
+
+/* Estilo dos Cards (Posts e Widgets) */
+.post-blog {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 35px;
+    border-radius: 16px;
+    border: 3px solid #38bdf8;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.header-post h2 {
+    color: #0284c7;
+    font-size: 1.9rem;
+    margin-top: 0;
+}
+
+.autor { color: #d97706; font-size: 0.95rem; margin-bottom: 20px; }
+
+/* Gerenciamento de Espaços das Imagens */
+.container-imagem-post {
+    background-color: #f0f9ff;
+    border: 2px solid #7dd3fc;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.imagem-post {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    display: block;
+    margin: 0 auto;
+}
+
+.imagem-lateral {
+    float: right;
+    width: 40%;
+    margin-left: 20px;
+}
+
+@media (max-width: 600px) {
+    .imagem-lateral { float: none; width: 100%; margin-left: 0; }
+}
+
+.legenda-imagem {
+    display: block;
+    font-size: 0.85rem;
+    color: #0369a1;
+    margin-top: 6px;
+    font-style: italic;
+}
+
+/* Seção da Galeria */
+.galeria-post {
+    margin-top: 40px;
+    border-top: 2px dashed #7dd3fc;
+    padding-top: 20px;
+}
+
+.galeria-post h3 {
+    color: #ea580c;
+}
+
+.grid-galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.item-galeria {
+    background-color: #fefce8;
+    border: 2px solid #fde047;
+    border-radius: 10px;
+    padding: 8px;
+    text-align: center;
+}
+
+.imagem-galeria {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Barra Lateral (Sidebar) */
+.widget-blog {
+    background-color: rgba(254, 249, 195, 0.95);
+    padding: 20px;
+    border-radius: 16px;
+    border: 3px solid #facc15;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.widget-blog h3 {
+    color: #ea580c;
+    font-size: 1.25rem;
+    margin-top: 0;
+    border-bottom: 2px solid #facc15;
+    padding-bottom: 5px;
+}
+
+.widget-blog ul { padding-left: 20px; }
+.widget-blog a { color: #0284c7; font-weight: bold; text-decoration: none; }
+.widget-blog a:hover { color: #ea580c; text-decoration: underline; }
+
+/* Transições e Rodapé */
+#textoConteudo, #textoConteudo p, #textoConteudo h2 {
+    transition: font-size 0.2s ease-in-out;
+}
+
+.rodape {
+    text-align: center;
+    padding: 25px;
+    background-color: rgba(2, 132, 199, 0.9);
+    color: #fef08a;
+    font-weight: bold;
+    border-radius: 12px;
+    margin-top: 30px;
+}
